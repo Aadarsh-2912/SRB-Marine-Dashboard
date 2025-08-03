@@ -50,7 +50,7 @@ FRONTEND_URL=http://localhost:5173
 
 6. Start the backend server:
 ```bash
-npm run dev
+node server.js
 ```
 
 The backend will be available at `http://localhost:5000`
