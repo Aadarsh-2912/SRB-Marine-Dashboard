@@ -1,5 +1,27 @@
 import React, { useState, useEffect } from 'react';
 
+// Toast Component
+const Toast = ({ message, type, onClose }) => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onClose();
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [onClose]);
+
+  const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+  const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+
+  return (
+    <div className={`fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slideInLeft flex items-center space-x-2`}>
+      <span>{icon}</span>
+      <span>{message}</span>
+      <button onClick={onClose} className="ml-2 text-white hover:text-gray-200">×</button>
+    </div>
+  );
+};
+
 const Vacancies = () => {
   const [vacancies, setVacancies] = useState([]);
   const [stats, setStats] = useState(null);
@@ -13,6 +35,7 @@ const Vacancies = () => {
     role: '',
     title: ''
   });
+  const [toast, setToast] = useState(null);
 
   const API_BASE_URL = 'http://localhost:5000/api';
 
@@ -93,12 +116,21 @@ const Vacancies = () => {
         fetchVacancies();
         fetchStats();
         
-        alert(editingVacancy ? 'Vacancy updated successfully!' : 'Vacancy added successfully!');
+        setToast({
+          message: editingVacancy ? 'Vacancy updated successfully!' : 'Vacancy added successfully!',
+          type: 'success'
+        });
       } else {
-        alert(data.error || 'Failed to save vacancy');
+        setToast({
+          message: data.error || 'Failed to save vacancy',
+          type: 'error'
+        });
       }
     } catch (err) {
-      alert('Failed to save vacancy');
+      setToast({
+        message: 'Failed to save vacancy',
+        type: 'error'
+      });
       console.error('Error saving vacancy:', err);
     }
   };
@@ -123,12 +155,21 @@ const Vacancies = () => {
         if (data.success) {
           fetchVacancies();
           fetchStats();
-          alert('Vacancy deleted successfully!');
+          setToast({
+            message: 'Vacancy deleted successfully!',
+            type: 'success'
+          });
         } else {
-          alert('Failed to delete vacancy');
+          setToast({
+            message: 'Failed to delete vacancy',
+            type: 'error'
+          });
         }
       } catch (err) {
-        alert('Failed to delete vacancy');
+        setToast({
+          message: 'Failed to delete vacancy',
+          type: 'error'
+        });
         console.error('Error deleting vacancy:', err);
       }
     }
@@ -170,6 +211,15 @@ const Vacancies = () => {
 
   return (
     <>
+      {/* Toast Notification */}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+      
       {/* Statistics Section */}
       {stats && (
         <section className="bg-white p-6 rounded-lg shadow-md mb-6 animate-slideInUp">

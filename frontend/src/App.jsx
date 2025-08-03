@@ -34,10 +34,6 @@ const Sidebar = () => {
           ))}
         </ul>
       </nav>
-      <div className="p-6 border-t border-blue-700 text-center">
-        <div className="text-lg font-semibold">Admin User</div>
-        <div className="text-sm text-blue-300">admin@example.com</div>
-      </div>
     </aside>
   );
 };
@@ -59,14 +55,6 @@ const TopBar = ({ title }) => {
   return (
     <div className="flex justify-between items-center mb-6">
       <h1 className="text-3xl font-bold text-gray-800">{title}</h1>
-      <div className="flex items-center space-x-4">
-        <button className="text-gray-600 hover:text-blue-600 transition-colors duration-300">
-          🔔
-        </button>
-        <button className="text-gray-600 hover:text-blue-600 transition-colors duration-300">
-          ⚙️
-        </button>
-      </div>
     </div>
   );
 };
